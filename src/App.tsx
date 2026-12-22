@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/context/AuthContext";
 import { ThemeProvider } from './context/ThemeContext';
+import { isFirebaseConfigured, missingFirebaseKeys } from "@/lib/firebase";
 
 // Pages
 import Home from "./pages/Home";
@@ -41,6 +42,15 @@ function App() {
         <TooltipProvider>
           <Toaster />
           <Sonner />
+          {!isFirebaseConfigured && (
+            <div
+              role="alert"
+              className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2 text-xs text-center font-medium"
+            >
+              Firebase is not configured. Copy <code>.env.example</code> to <code>.env</code> and set:{" "}
+              {missingFirebaseKeys.join(", ")}.
+            </div>
+          )}
           <AuthProvider>
             <BrowserRouter>
               <Routes>
